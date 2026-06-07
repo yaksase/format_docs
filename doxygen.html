@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FORMAT Backend Doxygen</title>
+  <style>
+    :root { color-scheme: light; --bg:#f6f8fb; --panel:#fff; --text:#172033; --muted:#657085; --line:#d8deea; --accent:#2563eb; }
+    body { margin:0; font:15px/1.55 Arial, sans-serif; color:var(--text); background:var(--bg); }
+    header { padding:32px 40px 24px; background:#101827; color:#fff; }
+    header h1 { margin:0 0 8px; font-size:30px; }
+    header p { margin:0; color:#c6d2e6; max-width:900px; }
+    main { max-width:1180px; margin:0 auto; padding:28px 24px 48px; }
+    .note, .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; box-shadow:0 6px 20px rgba(23,32,51,.06); }
+    .note { padding:18px 20px; margin-bottom:20px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+    .card { padding:18px 20px; }
+    .card h2 { margin:0 0 6px; font-size:20px; }
+    .meta { color:var(--muted); font-size:13px; margin-bottom:12px; }
+    code { background:#eef2ff; color:#1e40af; padding:2px 5px; border-radius:5px; }
+    table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+    th, td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    th { background:#eef3fb; }
+    a { color:var(--accent); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FORMAT: Doxygen-документация backend</h1>
+    <p>HTML-артефакт собран из русскоязычных Doxygen/JSDoc-комментариев ключевых классов, функций и интерфейсов backend-части проекта.</p>
+  </header>
+  <main>
+    <section class="note">
+      <h2>Область документации</h2>
+      <p>Документ покрывает backend-ядро: запуск NestJS, OpenAPI, Prisma, auth, проекты, экземпляры оценок, runs, health endpoints, реестр шаблонов и TemplateEngine. Frontend описан в README через FSD-архитектуру, потому что Doxygen для TSX-компонентов дает меньше пользы для сопровождения проекта.</p>
+    </section>
+    <section class="note">
+      <h2>Оглавление</h2>
+      <table>
+        <thead><tr><th>Элемент</th><th>Тип</th><th>Файл</th></tr></thead>
+        <tbody>
+          <tr><td><a href="#entry-0"><code>AppModule</code></a></td><td>class</td><td><code>backend/src/app.module.ts</code></td></tr>
+<tr><td><a href="#entry-1"><code>bootstrap</code></a></td><td>function</td><td><code>backend/src/main.ts</code></td></tr>
+<tr><td><a href="#entry-2"><code>createOpenApiDocument</code></a></td><td>function</td><td><code>backend/src/openapi/create-openapi-document.ts</code></td></tr>
+<tr><td><a href="#entry-3"><code>PrismaService</code></a></td><td>class</td><td><code>backend/src/common/prisma.service.ts</code></td></tr>
+<tr><td><a href="#entry-4"><code>AuthService</code></a></td><td>class</td><td><code>backend/src/auth/auth.service.ts</code></td></tr>
+<tr><td><a href="#entry-5"><code>ProjectsService</code></a></td><td>class</td><td><code>backend/src/projects/projects.service.ts</code></td></tr>
+<tr><td><a href="#entry-6"><code>InstancesService</code></a></td><td>class</td><td><code>backend/src/instances/instances.service.ts</code></td></tr>
+<tr><td><a href="#entry-7"><code>RunsService</code></a></td><td>class</td><td><code>backend/src/runs/runs.service.ts</code></td></tr>
+<tr><td><a href="#entry-8"><code>HealthController</code></a></td><td>class</td><td><code>backend/src/health/health.controller.ts</code></td></tr>
+<tr><td><a href="#entry-9"><code>TemplateInputDefinition</code></a></td><td>interface</td><td><code>backend/src/templates/types.ts</code></td></tr>
+<tr><td><a href="#entry-10"><code>TemplateFunctionDefinition</code></a></td><td>interface</td><td><code>backend/src/templates/types.ts</code></td></tr>
+<tr><td><a href="#entry-11"><code>TemplateCalculationContext</code></a></td><td>interface</td><td><code>backend/src/templates/types.ts</code></td></tr>
+<tr><td><a href="#entry-12"><code>TemplateDefinition</code></a></td><td>interface</td><td><code>backend/src/templates/types.ts</code></td></tr>
+<tr><td><a href="#entry-13"><code>TemplateEvaluation</code></a></td><td>interface</td><td><code>backend/src/templates/types.ts</code></td></tr>
+<tr><td><a href="#entry-14"><code>TemplateEngine</code></a></td><td>class</td><td><code>backend/src/templates/template-engine.ts</code></td></tr>
+<tr><td><a href="#entry-15"><code>validate</code></a></td><td>method</td><td><code>backend/src/templates/template-engine.ts</code></td></tr>
+<tr><td><a href="#entry-16"><code>normalizeSettings</code></a></td><td>method</td><td><code>backend/src/templates/template-engine.ts</code></td></tr>
+<tr><td><a href="#entry-17"><code>normalizeAnswers</code></a></td><td>method</td><td><code>backend/src/templates/template-engine.ts</code></td></tr>
+<tr><td><a href="#entry-18"><code>assertRequiredSettings</code></a></td><td>method</td><td><code>backend/src/templates/template-engine.ts</code></td></tr>
+<tr><td><a href="#entry-19"><code>evaluate</code></a></td><td>method</td><td><code>backend/src/templates/template-engine.ts</code></td></tr>
+<tr><td><a href="#entry-20"><code>resolveAnalytics</code></a></td><td>method</td><td><code>backend/src/templates/template-engine.ts</code></td></tr>
+<tr><td><a href="#entry-21"><code>TemplatesRegistry</code></a></td><td>class</td><td><code>backend/src/templates/templates.registry.ts</code></td></tr>
+<tr><td><a href="#entry-22"><code>list</code></a></td><td>method</td><td><code>backend/src/templates/templates.registry.ts</code></td></tr>
+<tr><td><a href="#entry-23"><code>get</code></a></td><td>method</td><td><code>backend/src/templates/templates.registry.ts</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="grid">
+      <article class="card" id="entry-0">
+        <h2><code>AppModule</code></h2>
+        <div class="meta">class · <code>backend/src/app.module.ts</code></div>
+        <p>Корневой модуль композиции NestJS.</p>
+<p>AppModule подключает доменные модули, глобальный ConfigModule и общий модуль<br>базы данных. Доменное поведение остается в feature-модулях; здесь задается<br>только композиция зависимостей приложения.</p>
+      </article>
+<article class="card" id="entry-1">
+        <h2><code>bootstrap</code></h2>
+        <div class="meta">function · <code>backend/src/main.ts</code></div>
+        <p>Запускает HTTP API и применяет глобальные middleware.</p>
+<p>Последовательность bootstrap настраивает security headers, cookie parsing,<br>request id, JSON-логи с trace id, валидацию, глобальный API-префикс и<br>Swagger UI, доступный по `/docs`.</p>
+      </article>
+<article class="card" id="entry-2">
+        <h2><code>createOpenApiDocument</code></h2>
+        <div class="meta">function · <code>backend/src/openapi/create-openapi-document.ts</code></div>
+        <p>Собирает OpenAPI-документ для Swagger UI и генерируемых API-контрактов.</p>
+<p>@param app Экземпляр Nest-приложения со всеми зарегистрированными контроллерами.<br>@param sessionCookieName Имя opaque httpOnly session cookie.<br>@returns OpenAPI-документ, созданный на основе декораторов контроллеров.</p>
+      </article>
+<article class="card" id="entry-3">
+        <h2><code>PrismaService</code></h2>
+        <div class="meta">class · <code>backend/src/common/prisma.service.ts</code></div>
+        <p>Общий provider Prisma Client.</p>
+<p>Nest создает один экземпляр PrismaService, а модули используют его для всех<br>обращений к базе данных. Lifecycle hooks открывают и закрывают подключение к<br>PostgreSQL вместе с процессом приложения.</p>
+      </article>
+<article class="card" id="entry-4">
+        <h2><code>AuthService</code></h2>
+        <div class="meta">class · <code>backend/src/auth/auth.service.ts</code></div>
+        <p>Владеет workflow аутентификации, сессий, верификаций и безопасности профиля.</p>
+<p>AuthService сохраняет учетные данные opaque для браузера: клиент получает<br>только httpOnly session cookie, а password hashes, verification codes, TOTP<br>secrets и audit records остаются на сервере.</p>
+      </article>
+<article class="card" id="entry-5">
+        <h2><code>ProjectsService</code></h2>
+        <div class="meta">class · <code>backend/src/projects/projects.service.ts</code></div>
+        <p>Координирует владение проектами, жизненный цикл проектов и аналитику проекта.</p>
+<p>Проверки доступа к проекту централизованы здесь перед чтением или изменением<br>данных. Агрегированные dashboard-данные строятся по completed assessment<br>runs.</p>
+      </article>
+<article class="card" id="entry-6">
+        <h2><code>InstancesService</code></h2>
+        <div class="meta">class · <code>backend/src/instances/instances.service.ts</code></div>
+        <p>Владеет жизненным циклом assessment instance для выбранного проекта и шаблона.</p>
+<p>Instance связывает проект с неизменяемой версией шаблона и провалидированными<br>настройками. Runtime runs рассчитываются от этой зафиксированной версии<br>шаблона.</p>
+      </article>
+<article class="card" id="entry-7">
+        <h2><code>RunsService</code></h2>
+        <div class="meta">class · <code>backend/src/runs/runs.service.ts</code></div>
+        <p>Владеет жизненным циклом assessment run и вычислением workflow.</p>
+<p>RunsService создает черновики, сохраняет ответы, завершает неизменяемые<br>snapshots и делегирует все расчеты и состояние workflow в TemplateEngine.</p>
+      </article>
+<article class="card" id="entry-8">
+        <h2><code>HealthController</code></h2>
+        <div class="meta">class · <code>backend/src/health/health.controller.ts</code></div>
+        <p>Публикует операционные endpoints для локальной разработки, deploy checks и<br>monitoring probes.</p>
+      </article>
+<article class="card" id="entry-9">
+        <h2><code>TemplateInputDefinition</code></h2>
+        <div class="meta">interface · <code>backend/src/templates/types.ts</code></div>
+        <p>Поле ввода, объявленное в шаблоне методики.</p>
+<p>Одна структура описывает неизменяемые настройки шаблона и runtime-вопросы.<br>Правила видимости позволяют завязать поздние вопросы на предыдущие ответы или<br>рассчитанные результаты без дублирования этой логики в контроллерах.</p>
+      </article>
+<article class="card" id="entry-10">
+        <h2><code>TemplateFunctionDefinition</code></h2>
+        <div class="meta">interface · <code>backend/src/templates/types.ts</code></div>
+        <p>Чистая расчетная функция, объявленная в шаблоне методики.</p>
+<p>Зависимости функции объявляются явно, чтобы engine мог проверить ссылки,<br>построить workflow-слои и заблокировать расчет до появления обязательных<br>ответов.</p>
+      </article>
+<article class="card" id="entry-11">
+        <h2><code>TemplateCalculationContext</code></h2>
+        <div class="meta">interface · <code>backend/src/templates/types.ts</code></div>
+        <p>Runtime-контекст, передаваемый расчетным функциям шаблона.</p>
+<p>Функции шаблонов должны оставаться чистыми: через этот контекст они читают<br>только объявленные настройки, ответы и предыдущие результаты.</p>
+      </article>
+<article class="card" id="entry-12">
+        <h2><code>TemplateDefinition</code></h2>
+        <div class="meta">interface · <code>backend/src/templates/types.ts</code></div>
+        <p>Неизменяемый контракт оценочной методики.</p>
+<p>Версия шаблона содержит настройки, вопросы, функции, аналитику, метаданные<br>представления и content hash. Изменение поведения расчета создает новую пару<br>`(id, version)`, а не мутирует старую версию.</p>
+      </article>
+<article class="card" id="entry-13">
+        <h2><code>TemplateEvaluation</code></h2>
+        <div class="meta">interface · <code>backend/src/templates/types.ts</code></div>
+        <p>Полный результат вычисления одного run по шаблону.</p>
+<p>Evaluation содержит нормализованные видимые ответы, рассчитанные результаты,<br>состояние workflow, диагностику и аналитику, подготовленную для отображения в<br>UI.</p>
+      </article>
+<article class="card" id="entry-14">
+        <h2><code>TemplateEngine</code></h2>
+        <div class="meta">class · <code>backend/src/templates/template-engine.ts</code></div>
+        <p>Валидирует и выполняет неизменяемые шаблоны оценочных методик.</p>
+<p>TemplateEngine является границей правил шаблонов: контроллеры и сервисы<br>делегируют сюда нормализацию, порядок зависимостей, состояние workflow,<br>расчеты и построение аналитики.</p>
+      </article>
+<article class="card" id="entry-15">
+        <h2><code>validate</code></h2>
+        <div class="meta">method · <code>backend/src/templates/template-engine.ts</code></div>
+        <p>Проверяет шаблон перед регистрацией в приложении.</p>
+<p>Валидация на старте ловит дубли идентификаторов, битые зависимости,<br>некорректные схемы, циклические секции и циклы зависимостей функций.</p>
+      </article>
+<article class="card" id="entry-16">
+        <h2><code>normalizeSettings</code></h2>
+        <div class="meta">method · <code>backend/src/templates/template-engine.ts</code></div>
+        <p>Нормализует настройки шаблона при создании assessment instance.</p>
+      </article>
+<article class="card" id="entry-17">
+        <h2><code>normalizeAnswers</code></h2>
+        <div class="meta">method · <code>backend/src/templates/template-engine.ts</code></div>
+        <p>Нормализует ответы run и удаляет ответы, скрытые правилами workflow.</p>
+      </article>
+<article class="card" id="entry-18">
+        <h2><code>assertRequiredSettings</code></h2>
+        <div class="meta">method · <code>backend/src/templates/template-engine.ts</code></div>
+        <p>Выбрасывает ошибку, если обязательные настройки шаблона не заполнены.</p>
+      </article>
+<article class="card" id="entry-19">
+        <h2><code>evaluate</code></h2>
+        <div class="meta">method · <code>backend/src/templates/template-engine.ts</code></div>
+        <p>Вычисляет run и возвращает нормализованные ответы, результаты функций,<br>состояние workflow, диагностику и аналитику.</p>
+      </article>
+<article class="card" id="entry-20">
+        <h2><code>resolveAnalytics</code></h2>
+        <div class="meta">method · <code>backend/src/templates/template-engine.ts</code></div>
+        <p>Строит аналитику для сохраненных snapshots run.</p>
+<p>Completed runs используют сохраненные результаты, а in-progress runs<br>пересчитываются через `evaluate`.</p>
+      </article>
+<article class="card" id="entry-21">
+        <h2><code>TemplatesRegistry</code></h2>
+        <div class="meta">class · <code>backend/src/templates/templates.registry.ts</code></div>
+        <p>In-memory реестр всех методик, поставляемых вместе с backend.</p>
+<p>Каждый шаблон валидируется через TemplateEngine при старте приложения.<br>Потребители могут запросить последнюю версию или конкретную неизменяемую<br>версию.</p>
+      </article>
+<article class="card" id="entry-22">
+        <h2><code>list</code></h2>
+        <div class="meta">method · <code>backend/src/templates/templates.registry.ts</code></div>
+        <p>Возвращает список последних версий шаблонов с опциональной фильтрацией и<br>пагинацией для API.</p>
+      </article>
+<article class="card" id="entry-23">
+        <h2><code>get</code></h2>
+        <div class="meta">method · <code>backend/src/templates/templates.registry.ts</code></div>
+        <p>Возвращает одну версию шаблона и метаданные обо всех доступных версиях.</p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
